@@ -1,4 +1,4 @@
-# SecurePAY
+# -SecurePAY
 
 ### CY-351 Web Application Security Project — Digital Wallet & P2P Payment Platform
 
