@@ -20,10 +20,9 @@ The project applies the complete application security lifecycle:
 
 ## Project Team
 
-| Name | Registration |
-|---|---:|
-| Marryum Afzaal | 233100 |
-| Hoor-ul-Ein Soomro | 231315 |
+| Name | 
+| Marryum Afzaal |
+| Hoor-ul-Ein Soomro | 
 
 ## Project Goals
 
