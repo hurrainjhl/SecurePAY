@@ -2,9 +2,9 @@
 
 ### CY-351 Web Application Security Project — Digital Wallet & P2P Payment Platform
 
-**Course:** CY-351 Web Application Security | Fall 2026 | NCSA
-**Project Type:** Complex Computing Problem — Build → Exploit → Harden → Defend
-**Team:** Marryum Afzaal(233100) · Hoor-ul-Ein Soomro(231315)
+-**Course:** CY-351 Web Application Security | Fall 2026 | NCSA
+-**Project Type:** Complex Computing Problem — Build → Exploit → Harden → Defend
+-**Team:** Marryum Afzaal(233100) · Hoor-ul-Ein Soomro(231315)
 
 ---
 
