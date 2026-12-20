@@ -1,10 +1,11 @@
-# -SecurePAY
+# SecurePAY
 
 ### CY-351 Web Application Security Project — Digital Wallet & P2P Payment Platform
 
--**Course:** CY-351 Web Application Security | Fall 2026 | NCSA
--**Project Type:** Complex Computing Problem — Build → Exploit → Harden → Defend
--**Team:** Marryum Afzaal(233100) · Hoor-ul-Ein Soomro(231315)
+- **Course:** CY-351 Web Application Security | Fall 2026 | NCSA
+- **Project Type:** Complex Computing Problem — Build → Exploit → Harden → Defend
+- **Team:** Hoor-ul-Ein Soomro (231315) · Marryum Afzaal (233100)
+- **Repository:** [hurrainjhl/SecurePAY](https://github.com/hurrainjhl/SecurePAY)
 
 ---
 
@@ -23,9 +24,11 @@ Fall 2026, National Cyber Security Academy).
 The project demonstrates the full security lifecycle:
 **Build → Exploit → Harden → Defend**
 
-Two complete versions of the same application exist as separate branches:
-- **`vulnerable`** — a realistic fintech app with 12 deliberately introduced, documented security flaws spanning every required category.
-- **`hardened`** — the same app after proper mitigations, where every demonstrated attack fails or is reduced to justified residual risk.
+The project is delivered in two application configurations:
+- **`vulnerable`** — an intentionally vulnerable fintech app used for exploitation and findings evidence.
+- **`hardened`** — the same application with code-level mitigations and attack-failure evidence.
+
+> Branch availability depends on the repository remote. This repository currently publishes the documentation from `main`; application branches referenced by the submitted reports should be preserved on the project repository.
 
 ---
 
@@ -55,35 +58,49 @@ Two complete versions of the same application exist as separate branches:
 
 | Branch | Purpose | Status |
 |--------|---------|--------|
-| `main` | Documentation, Scope Pack, README only |  Active |
-| `vulnerable` | Complete intentionally-vulnerable application |  Phase 2 |
-| `hardened` | Security-fixed version |  Phase 3 |
+| `main` | Project documentation and submitted phase PDFs | Active |
+| `vulnerable` | Intentionally vulnerable application and exploitation evidence | Reported for Phase 2 |
+| `hardened` | Security-fixed application and mitigation evidence | Reported for Phase 3 |
 
 ---
 
-## Planned Vulnerabilities 
+## Phase 2 Findings
 
 | ID | Category | Description |
 |----|----------|-------------|
-| F1 | Auth/session | Weak JWT secret + no algorithm validation |
-| F2 | Broken access control (horizontal) | IDOR on `/api/accounts/:id` |
-| F3 | Broken access control (vertical) | Missing function-level auth on `/api/admin/users` |
-| F4 | Broken access control (context) | Transfer initiator can self-approve |
-| F5 | Injection | SQLi in transaction filter |
-| F6 | XSS | Stored XSS in merchant payment-request notes |
-| F7 | CSRF | No CSRF token on admin freeze |
-| F8 | CORS | Wildcard origin with credentials |
-| F9 | File upload | Unrestricted KYC upload + path traversal |
-| F10 | Business logic | Negative-amount transfer + double-approval race |
-| F11 | API-specific (mass assignment) | `role` accepted on registration |
-| F12 | API-specific (rate limiting) | No rate limit on auth/transfer |
-| **CHAIN** | Multi-step | F11 → F3 → F7 (full system compromise) |
+| F1 | API-specific / mass assignment | Registration accepts `role` and allows privilege escalation |
+| F2 | Broken access control (vertical) | Normal users can access `/api/admin/users` |
+| F3 | Broken access control (horizontal) | `/api/accounts/:id` exposes account data without ownership checks |
+| F4 | Injection | Transaction search concatenates user input into SQL |
+| F5 | Business logic | Negative transfer amounts are accepted |
+| F6 | CSRF | Account freezing is performed by a state-changing GET request |
+| F7 | Stored XSS | Audit-log input is rendered in the dashboard without encoding |
+| **CHAIN** | Multi-step | F1 → F2 → F6 → F7 demonstrates escalation through stored XSS |
 
 ---
 
 ## Phase Documents
 
 - [Phase 0 — Scope Pack](./docs/phase0-scope-pack.pdf)
+- [Phase 1 — Attack-Surface Mapping & Threat Model](./docs/PHASE%201.pdf)
+- [Phase 2 — Findings Log & Exploitation Evidence](./docs/PHASE2.pdf)
+- [Phase 3 — Hardened Version](./docs/Phase%203.pdf)
+
+## Phase 3 Hardening
+
+The hardened implementation applies:
+- Server-side registration field allowlisting and forced customer roles.
+- Admin-role middleware for administrative routes.
+- Account ownership checks for object-level authorization.
+- Parameterized SQL queries for transaction search.
+- Positive-amount validation for financial transfers.
+- A CSRF-protected POST request for account freezing.
+- Output encoding for audit-log values.
+- Restricted KYC file types and size limits.
+
+The Phase 3 report identifies these residual risks:
+- A JWT theft window of up to one hour until token expiry.
+- No login rate limiting, leaving brute-force risk requiring future mitigation.
 
 ---
 
