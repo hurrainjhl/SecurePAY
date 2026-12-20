@@ -1,5 +1,8 @@
 # SecurePAY
 
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![GitHub issues](https://img.shields.io/github/issues/hurrainjhl/SecurePAY)
+
 ## CY-351 Web Application Security Project
 
 SecurePAY is a digital wallet and peer-to-peer payment platform developed as a
@@ -105,3 +108,10 @@ uses fictitious data and does not test third-party production systems.
 SecurePAY is original work created for this course and is not based on DVWA,
 OWASP Juice Shop, WebGoat, Mutillidae, bWAPP, or another public
 intentionally vulnerable application.
+
+## Community
+
+- [Contributing guidelines](./CONTRIBUTING.md)
+- [Contributors](./CONTRIBUTORS.md)
+- [Code of conduct](./CODE_OF_CONDUCT.md)
+- [Security policy](./SECURITY.md)
